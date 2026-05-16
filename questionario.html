@@ -1,0 +1,120 @@
+<div class="card">
+
+    <h2>🧠 Questionário de Cibersegurança</h2>
+
+    <p>
+        Responda às perguntas abaixo e veja se você consegue identificar
+        situações de risco na internet.
+    </p>
+
+    <form id="quiz">
+
+        <h3>1. Um banco pede sua senha pelo WhatsApp. O que fazer?</h3>
+
+        <label>
+            <input type="radio" name="q1" value="errado">
+            Enviar a senha rapidamente
+        </label><br>
+
+        <label>
+            <input type="radio" name="q1" value="certo">
+            Não enviar e entrar em contato com o banco
+        </label><br><br>
+
+
+        <h3>2. Você recebeu um link dizendo “Ganhe um prêmio”. O que fazer?</h3>
+
+        <label>
+            <input type="radio" name="q2" value="errado">
+            Clicar imediatamente
+        </label><br>
+
+        <label>
+            <input type="radio" name="q2" value="certo">
+            Desconfiar e verificar se o link é verdadeiro
+        </label><br><br>
+
+
+        <h3>3. Um familiar pede PIX urgente por outro número. Qual atitude correta?</h3>
+
+        <label>
+            <input type="radio" name="q3" value="errado">
+            Fazer a transferência rapidamente
+        </label><br>
+
+        <label>
+            <input type="radio" name="q3" value="certo">
+            Ligar para confirmar a identidade
+        </label><br><br>
+
+
+        <h3>4. Qual dessas senhas é mais segura?</h3>
+
+        <label>
+            <input type="radio" name="q4" value="errado">
+            123456
+        </label><br>
+
+        <label>
+            <input type="radio" name="q4" value="certo">
+            Jg#2026@Seguranca
+        </label><br><br>
+
+
+        <button type="button" class="botao" onclick="corrigirQuiz()">
+            Ver Resultado
+        </button>
+
+    </form>
+
+    <div id="resultado" style="margin-top:25px; font-size:20px;"></div>
+
+</div>
+
+<script>
+
+function corrigirQuiz(){
+
+    let pontos = 0;
+
+    const respostas = [
+        document.querySelector('input[name="q1"]:checked'),
+        document.querySelector('input[name="q2"]:checked'),
+        document.querySelector('input[name="q3"]:checked'),
+        document.querySelector('input[name="q4"]:checked')
+    ];
+
+    respostas.forEach(resposta => {
+
+        if(resposta && resposta.value === "certo"){
+            pontos++;
+        }
+
+    });
+
+    let mensagem = "";
+
+    if(pontos === 4){
+
+        mensagem = "🛡️ Excelente! Você está muito atento aos golpes digitais.";
+
+    } else if(pontos >= 2){
+
+        mensagem = "⚠️ Muito bem! Mas ainda existem alguns cuidados importantes.";
+
+    } else {
+
+        mensagem = "❌ Atenção! É importante aprender mais sobre segurança digital.";
+
+    }
+
+    document.getElementById("resultado").innerHTML =
+        `<strong>Você acertou ${pontos}/4 perguntas.</strong><br><br>${mensagem}`;
+
+}
+
+</script>
+
+<a href="index.html" class="botao">
+    Voltar para a pagina inicial.</a>
+
